@@ -227,6 +227,16 @@ button { font: inherit; color: inherit; }
 
 .join { margin-top: 1.5rem; }
 
+/* The address box: copy button on top, edition switch underneath. */
+.ip-card {
+  background: var(--slate-2);
+  border: 1px solid var(--seam);
+  border-radius: var(--r-control);
+  transition: border-color 0.15s ease;
+}
+.ip-card:has(.ip:hover) { border-color: color-mix(in srgb, var(--copper) 55%, var(--seam)); }
+.ip-card:has(.ip.is-copied) { border-color: var(--copper); }
+
 .ip {
   width: 100%;
   display: flex;
@@ -234,15 +244,15 @@ button { font: inherit; color: inherit; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.875rem 1rem;
-  background: var(--slate-2);
-  border: 1px solid var(--seam);
-  border-radius: var(--r-control);
+  background: none;
+  border: 0;
+  border-radius: calc(var(--r-control) - 1px) calc(var(--r-control) - 1px) 0 0;
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
-.ip:hover { border-color: color-mix(in srgb, var(--copper) 55%, var(--seam)); }
 .ip:active { background: color-mix(in srgb, var(--slate-2) 80%, black); }
+.ip:focus-visible { outline-offset: -2px; }
 .ip-address {
   font-size: 1.125rem;
   font-weight: 600;
@@ -255,7 +265,62 @@ button { font: inherit; color: inherit; }
   font-weight: 550;
   color: var(--copper);
 }
-.ip.is-copied { border-color: var(--copper); }
+
+.edition {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.5rem;
+  border: 0;
+  border-top: 1px solid var(--seam);
+}
+.edition-switch {
+  display: flex;
+  padding: 2px;
+  background: var(--night);
+  border-radius: 8px;
+}
+.edition-switch label {
+  position: relative;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  color: var(--fog);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.edition-switch label:hover { color: var(--moon); }
+.edition-switch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.edition-switch label:has(:checked) { background: var(--seam); color: var(--moon); }
+.edition-switch label:has(:focus-visible) { outline: 2px solid var(--copper); outline-offset: 1px; }
+.edition-info {
+  padding-right: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--fog);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.edition:has([value="java"]:checked) [data-edition="bedrock"],
+.edition:has([value="bedrock"]:checked) [data-edition="java"] { display: none; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .join-note {
   margin-top: 0.75rem;

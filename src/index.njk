@@ -30,11 +30,22 @@ eleventyComputed:
   <p class="lede"> A vanilla Minecraft server for the Virtual Congress community! Come build something :D</p>
 
   <div class="join">
-    <button class="ip" id="ipButton" type="button" data-ip="{{ site.ip }}">
-      <span class="ip-address">{{ site.ip }}</span>
-      <span class="ip-action" id="ipAction" aria-live="polite" hidden>Copy</span>
-    </button>
-    <p class="join-note">Join from Java ({{ site.version }} or newer) or Bedrock (port {{ site.bedrockPort }}). Message the Activity Team (or Emperio) on <a href="{{ site.discord }}">Discord</a> to be whitelisted.</p>
+    <div class="ip-card">
+      <button class="ip" id="ipButton" type="button" data-ip="{{ site.ip }}">
+        <span class="ip-address">{{ site.ip }}</span>
+        <span class="ip-action" id="ipAction" aria-live="polite" hidden>Copy</span>
+      </button>
+      <fieldset class="edition">
+        <legend class="visually-hidden">Edition</legend>
+        <div class="edition-switch">
+          <label><input type="radio" name="edition" value="java" checked>Java</label>
+          <label><input type="radio" name="edition" value="bedrock">Bedrock</label>
+        </div>
+        <p class="edition-info" data-edition="java">{{ site.version }} or newer</p>
+        <p class="edition-info" data-edition="bedrock">Port {{ site.bedrockPort }}</p>
+      </fieldset>
+    </div>
+    <p class="join-note">Message the Activity Team on <a href="{{ site.discord }}">Discord</a> to be whitelisted.</p>
   </div>
 
   <p class="status" id="status" data-state="checking" aria-live="polite" hidden>
