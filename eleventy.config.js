@@ -92,6 +92,7 @@ async function loadGallery() {
       date: entry.date || null,
       alt: entry.alt || entry.title || "Screenshot from the server",
       featured: Boolean(entry.featured),
+      cover: Boolean(entry.cover),
       focus: entry.focus || "50% 50%",
       width: largest.width,
       height: largest.height,
@@ -221,6 +222,12 @@ export default function (eleventyConfig) {
         full: p.full,
       })),
     ).replace(/</g, "\\u003c"),
+  );
+
+  // The photo used in link previews of the gallery page: the one marked
+  // cover, otherwise the first featured one, otherwise the first one.
+  eleventyConfig.addFilter("galleryCover", (photos) =>
+    photos.find((p) => p.cover) || photos.find((p) => p.featured) || photos[0],
   );
 
   eleventyConfig.addFilter("photoMeta", photoMeta);

@@ -4,7 +4,7 @@ title: Gallery
 width: wide
 description: Screenshots from around the Virtual Congress SMP.
 eleventyComputed:
-  ogImage: "{% set f = gallery | first %}{{ f.og if f else '' }}"
+  ogImage: "{% set f = gallery | galleryCover %}{{ f.og if f else '' }}"
 ---
 <header class="page-head">
   <h1 class="page-title">Gallery</h1>

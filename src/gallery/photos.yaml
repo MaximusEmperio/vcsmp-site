@@ -12,10 +12,13 @@
 #   date:      when it was taken, e.g. 2026-11-02
 #   alt:       a description for screen readers (defaults to the title)
 #   featured:  true to put it in the rotation at the top of the homepage
+#   cover:     true to use it in link previews of the gallery page (on one photo)
 #   focus:     which part to keep when the homepage crops it, e.g. "50% 70%"
 #   slug:      the photo's web address, /gallery/<slug>/ (defaults to the file name)
 #
 # With no photo marked featured, the homepage picks from all of them.
+# With no photo marked cover, link previews of the gallery page use the first
+# featured photo, or the first photo if none are featured.
 
 - file: 2026-12-02-22-31-30.jpg
   title: Emperio's Star Fort
@@ -37,6 +40,7 @@
   where: -1200, -100
   date: 2026-12-02
   featured: false
+  cover: true
 
 - file: 2026-12-02-23-22-17.jpg
   title: Hullbornople during the day
