@@ -20,10 +20,19 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22'
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      # Resized gallery images are slow to make, so keep them between builds.
+      - name: Restore processed gallery images
+        uses: actions/cache@v4
+        with:
+          path: .cache/gallery
+          key: gallery-${{ hashFiles('src/gallery/photos/**') }}
+          restore-keys: gallery-
 
       - name: Build site
         run: npm run build

@@ -1,12 +1,18 @@
 ---
 layout: base.njk
+eleventyComputed:
+  ambient: "{{ image }}"
 ---
 <article>
-  <p class="post-meta"><time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time></p>
-  <h1 class="post-title">{{ title }}</h1>
-  {% if image %}<img class="post-header-img" src="{{ image }}" alt="">{% endif %}
+  <header class="post-head">
+    <time class="post-date" datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
+    <h1 class="post-title">{{ title }}</h1>
+  </header>
+  {%- if image %}
+  <img class="post-image" src="{{ image }}" alt="">
+  {%- endif %}
   <div class="prose">
     {{ content | safe }}
   </div>
-  <a class="back" href="/announcements/">← all announcements</a>
+  <p class="back"><a href="/announcements/">All news</a></p>
 </article>

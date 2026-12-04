@@ -1,0 +1,60 @@
+---
+layout: base.njk
+title: Gallery
+width: wide
+description: Screenshots from around the Virtual Congress SMP.
+eleventyComputed:
+  ogImage: "{% set f = gallery | first %}{{ f.og if f else '' }}"
+---
+<header class="page-head">
+  <h1 class="page-title">Gallery</h1>
+  <p class="page-sub">Screenshots taken by players on the server.</p>
+</header>
+
+<ul class="justified" id="galleryGrid">
+{%- for p in gallery %}
+  <li style="--r: {{ p.ratio }}">
+    <a href="{{ p.url }}" data-photo data-index="{{ loop.index0 }}" style="background-color: {{ p.color }}">
+      {% photo p, "(max-width: 40rem) 70vw, " + ((p.ratio * 320) | round) + "px" %}
+      {%- if p.title %}<span class="tile-title">{{ p.title }}</span>{% endif %}
+    </a>
+  </li>
+{%- endfor %}
+</ul>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <div class="lb-stage" id="lbStage">
+    <div class="lb-frame">
+      <img class="lb-low" id="lbLow" alt="">
+      <picture class="lb-full" id="lbFull">
+        <source type="image/avif" sizes="100vw">
+        <img alt="" sizes="100vw" decoding="async">
+      </picture>
+    </div>
+  </div>
+
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+
+  <div class="lb-bar">
+    <div class="lb-caption">
+      <p class="lb-title" id="lbTitle"></p>
+      <p class="lb-meta" id="lbMeta"></p>
+    </div>
+    <div class="lb-actions">
+      <span class="lb-count" id="lbCount"></span>
+      <a id="lbFullsize" href="#">Full size</a>
+      <a id="lbPage" href="#">Photo page</a>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Close" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="galleryData">{{ gallery | lightboxData | safe }}</script>
+<script src="/js/gallery.js" defer></script>

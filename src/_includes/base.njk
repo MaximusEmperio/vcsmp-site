@@ -1,46 +1,52 @@
+{%- set pageDescription = description or excerpt or site.description -%}
+{%- set shareImage = ogImage or image -%}
+{%- set nav = [
+  { label: "Gallery", href: "/gallery/" },
+  { label: "Live map", href: site.map },
+  { label: "News", href: "/announcements/" },
+  { label: "Discord", href: site.discord }
+] -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title }} — VCSMP</title>
-  <meta name="description" content="{{ description or excerpt or 'Announcements from the Virtual Congress SMP.' }}">
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description or excerpt or 'Announcements from the Virtual Congress SMP.' }}">
+  <title>{% if title and title != "Home" %}{{ title }} | {% endif %}VCSMP</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <meta name="theme-color" content="#0f1319">
+  <meta property="og:site_name" content="VCSMP">
+  <meta property="og:title" content="{{ title if title and title != 'Home' else 'VCSMP' }}">
+  <meta property="og:description" content="{{ pageDescription }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  {% if image %}
-  <meta property="og:image" content="{{ site.url }}{{ image }}">
+  {%- if shareImage %}
+  <meta property="og:image" content="{{ site.url }}{{ shareImage }}">
   <meta name="twitter:card" content="summary_large_image">
-  {% endif %}
+  {%- endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
 </head>
-<body>
+<body class="{{ bodyClass }}">
+  <div class="ambient" aria-hidden="true"{% if ambient %} style="--ambient: url('{{ ambient }}')"{% endif %}></div>
 
-  <span class="firefly" style="left:12%; top:70%; --dx:50px; --dy:-120px; --dur:16s; --delay:0s"></span>
-  <span class="firefly" style="left:22%; top:35%; --dx:-40px; --dy:-80px; --dur:19s; --delay:4s"></span>
-  <span class="firefly" style="left:78%; top:60%; --dx:-60px; --dy:-100px; --dur:15s; --delay:2s"></span>
-  <span class="firefly" style="left:88%; top:30%; --dx:35px; --dy:-70px; --dur:21s; --delay:7s"></span>
-  <span class="firefly" style="left:55%; top:85%; --dx:25px; --dy:-110px; --dur:18s; --delay:5s"></span>
+  <div class="page">
+    <main class="card card--{{ width or 'text' }}">
+      {%- if not hideMasthead %}
+      <header class="masthead">
+        <a class="brand" href="/">vcsmp</a>
+        <nav aria-label="Site">
+          {%- for item in nav %}
+          <a href="{{ item.href }}"{% if item.href.startsWith("/") and page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          {%- endfor %}
+        </nav>
+      </header>
+      {%- endif %}
 
-  <div class="card">
-    <header class="masthead">
-      <a class="brand" href="/">vcsmp<span class="dot">.</span></a>
-      <nav>
-        <a href="/announcements/" {% if "/announcements" in page.url %}aria-current="page"{% endif %}>news</a>
-        <a href="https://map.vcsmp.com">live map</a>
-        <a href="https://discord.gg/6UfCKfCqFW">discord</a>
-      </nav>
-    </header>
-
-    {{ content | safe }}
-
-    <p class="foot">vanilla+ · community-run</p>
+      {{ content | safe }}
+    </main>
   </div>
-
 </body>
 </html>

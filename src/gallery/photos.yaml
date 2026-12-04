@@ -1,0 +1,67 @@
+# The gallery, in the order it's shown.
+#
+# To add a photo:
+#   1. npm run add-photo -- path/to/screenshot.png
+#      (shrinks it to a sensible size and copies it into src/gallery/photos/)
+#   2. Add an entry below. Only "file" is required.
+#
+#   file:      the file name in src/gallery/photos/
+#   title:     a short name for the shot
+#   by:        who took it (their in-game name is fine)
+#   where:     where it is, e.g. "Spawn" or "-1200, 340"
+#   date:      when it was taken, e.g. 2026-11-02
+#   alt:       a description for screen readers (defaults to the title)
+#   featured:  true to put it in the rotation at the top of the homepage
+#   focus:     which part to keep when the homepage crops it, e.g. "50% 70%"
+#   slug:      the photo's web address, /gallery/<slug>/ (defaults to the file name)
+#
+# With no photo marked featured, the homepage picks from all of them.
+
+- file: 2026-12-02-22-31-30.jpg
+  title: Emperio's Star Fort
+  by: Emperio
+  where: -700, 2700
+  date: 2026-12-02
+  featured: false
+
+- file: 2026-12-02-22-39-04.jpg
+  title: Hullbornople on a (mostly) clear night
+  by: Emperio
+  where: -1200, -100
+  date: 2026-12-02
+  featured: false
+
+- file: 2026-12-02-23-19-24.jpg
+  title: Hulllbornople on a rosy evening
+  by: Emperio
+  where: -1200, -100
+  date: 2026-12-02
+  featured: false
+
+- file: 2026-12-02-23-22-17.jpg
+  title: Hullbornople during the day
+  by: Emperio
+  where: -1200, -100
+  date: 2026-12-02
+  featured: false
+
+- file: 2026-12-04-23-18-32.jpg
+  title: Kepner in the early hours of the day
+  by: Emperio
+  where: 650, -400
+  date: 2026-12-04
+  featured: false
+
+- file: 2026-12-04-23-43-34.jpg
+  title: New Delfino at night (ft. Kepner)
+  by: Emperio
+  where: 350, -1400
+  date: 2026-12-04
+  featured: false
+
+- file: 2026-12-04-23-47-16.jpg
+  title: New Delfino's guardian farm
+  by: Emperio
+  where: 750, -1900
+  date: 2026-12-04
+  featured: false

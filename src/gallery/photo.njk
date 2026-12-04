@@ -1,0 +1,32 @@
+---
+layout: base.njk
+width: wide
+pagination:
+  data: gallery
+  size: 1
+  alias: photo
+permalink: "/gallery/{{ photo.slug }}/"
+eleventyComputed:
+  title: "{{ photo.title or 'Photo' }}"
+  description: "{% if photo.by %}Taken by {{ photo.by }}{% if photo.where %} at {{ photo.where }}{% endif %}, on the Virtual Congress SMP.{% else %}A screenshot from the Virtual Congress SMP.{% endif %}"
+  ogImage: "{{ photo.og }}"
+  ambient: "{{ photo.thumb }}"
+---
+<figure class="photo-view">
+  <div class="photo-frame" data-photo style="background-color: {{ photo.color }}; aspect-ratio: {{ photo.ratio }}; --r: {{ photo.ratio }}">
+    {% photo photo, "(max-width: 72rem) 100vw, 72rem", { loading: "eager", fetchpriority: "high" } %}
+  </div>
+  <figcaption class="photo-info">
+    <div>
+      {%- if photo.title %}<h1 class="photo-title">{{ photo.title }}</h1>{% endif %}
+      {%- set meta = photo | photoMeta %}{% if meta %}<p class="photo-meta">{{ meta }}</p>{% endif %}
+    </div>
+    <a class="photo-full" href="{{ photo.full }}">Full size ({{ photo.fullWidth }}&times;{{ photo.fullHeight }})</a>
+  </figcaption>
+</figure>
+
+<nav class="photo-pager" aria-label="More photos">
+  {%- if photo.prev %}<a href="{{ photo.prev }}" rel="prev">Previous</a>{% else %}<span></span>{% endif %}
+  <a href="/gallery/">All photos</a>
+  {%- if photo.next %}<a href="{{ photo.next }}" rel="next">Next</a>{% else %}<span></span>{% endif %}
+</nav>
